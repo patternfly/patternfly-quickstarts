@@ -5,9 +5,7 @@ import { Alert } from '@patternfly/react-core';
 import LightbulbIcon from '@patternfly/react-icons/dist/js/icons/lightbulb-icon';
 import FireIcon from '@patternfly/react-icons/dist/js/icons/fire-icon';
 import { marked } from 'marked';
-
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const DOMPurify = require('dompurify');
+import DOMPurify from 'dompurify';
 
 enum AdmonitionType {
   TIP = 'TIP',
@@ -46,7 +44,7 @@ const useAdmonitionShowdownExtension = () =>
         admonitionType = admonitionType.toUpperCase();
 
         // Process markdown content directly using marked
-        const processedContent = marked.parseInline(content);
+        const processedContent = marked.parseInline(content) as string;
         const sanitizedContent = DOMPurify.sanitize(processedContent);
 
         // Handle unknown admonition types by defaulting to NOTE

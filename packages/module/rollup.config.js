@@ -37,7 +37,7 @@ const cjsBuild = {
     format: 'cjs',
     sourcemap: true,
   },
-  external: ['react', 'react-dom'],
+  external: ['react', 'react-dom', 'dompurify'],
   plugins: [
     externals({ builtins: false }),
     scss({
@@ -59,7 +59,7 @@ export const esBuild = {
     format: 'es',
     sourcemap: true,
   },
-  external: ['react', 'react-dom'],
+  external: ['react', 'react-dom', 'dompurify'],
   plugins: [
     externals(),
     scss({

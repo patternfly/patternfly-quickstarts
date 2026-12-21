@@ -1,11 +1,9 @@
 import { FC, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { css } from '@patternfly/react-styles';
 import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 import { useForceRender } from '@console/shared';
 import { QuickStartContext, QuickStartContextValues } from '../../utils/quick-start-context';
-
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const DOMPurify = require('dompurify');
 
 // const tableTags = ['table', 'thead', 'tbody', 'tr', 'th', 'td'];
 
@@ -18,10 +16,11 @@ interface ShowdownExtension {
 export const markdownConvert = async (markdown: string, extensions?: ShowdownExtension[]) => {
   DOMPurify.addHook('beforeSanitizeElements', function (node) {
     // nodeType 1 = element type
+    const element = node as Element;
 
     // transform anchor tags
     if (node.nodeType === 1 && node.nodeName.toLowerCase() === 'a') {
-      node.setAttribute('rel', 'noopener noreferrer');
+      element.setAttribute('rel', 'noopener noreferrer');
       return node;
     }
 
@@ -48,8 +47,8 @@ export const markdownConvert = async (markdown: string, extensions?: ShowdownExt
       ];
       if (contentElements.includes(node.nodeName.toLowerCase())) {
         // don't overwrite elements already being styled by PatternFly
-        if (!node.getAttribute('class')?.includes('pf-v6-c-')) {
-          node.setAttribute('class', `pf-v6-c-content--${node.nodeName.toLowerCase()}`);
+        if (!element.getAttribute('class')?.includes('pf-v6-c-')) {
+          element.setAttribute('class', `pf-v6-c-content--${node.nodeName.toLowerCase()}`);
           return node;
         }
       }
