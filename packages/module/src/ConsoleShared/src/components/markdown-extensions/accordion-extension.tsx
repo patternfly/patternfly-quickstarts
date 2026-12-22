@@ -9,9 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { removeTemplateWhitespace } from './utils';
 import { ACCORDION_MARKDOWN_BUTTON_ID, ACCORDION_MARKDOWN_CONTENT_ID } from './const';
 import { marked } from 'marked';
-
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const DOMPurify = require('dompurify');
+import DOMPurify from 'dompurify';
 
 const useAccordionShowdownExtension = () =>
   useMemo(
@@ -28,7 +26,7 @@ const useAccordionShowdownExtension = () =>
         const accordionId = String(accordionHeading).replace(/\s/g, '-');
 
         // Process accordion content with markdown
-        const processedContent = marked.parseInline(accordionContent);
+        const processedContent = marked.parseInline(accordionContent) as string;
         const sanitizedContent = DOMPurify.sanitize(processedContent);
 
         return removeTemplateWhitespace(
